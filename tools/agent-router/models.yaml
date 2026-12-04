@@ -1,4 +1,4 @@
-# Verified catalog: 2026-11-11. API USD / 1M text tokens, not subscription credits.
+# Verified catalog: 2026-11-11. Frontier task added 2026-12-04. API USD / 1M text tokens, not subscription credits.
 # IDs, costs, task requirements and budgets can change without recompilation.
 # `specified` lowers a task's floors under --spec-complete; security floors still win.
 schema_version: 1
@@ -47,6 +47,14 @@ tasks:
     min_effort: high
     preferred_effort: {normal: high, economy: high, extreme: high}
     security: {min_tier: 3, min_effort: xhigh, required_capabilities: [code]}
+  # Sparing use only: highly creative work or very hard problems (see the skill).
+  # No `specified` block: a spec does not make this work cheaper.
+  frontier:
+    min_tier: 4
+    required_capabilities: [tools, code]
+    min_effort: high
+    preferred_effort: {normal: xhigh, economy: high, extreme: high}
+    security: {min_tier: 4, min_effort: xhigh, required_capabilities: [code]}
 providers:
   openai:
     models:

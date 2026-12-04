@@ -91,6 +91,7 @@ installer preparation; it does not disable a later explicit launcher invocation.
 | **review / security** | Judge an existing diff or design against the project rules (AGENTS.md / CLAUDE.md). No edits. |
 | **verify** | Run the build or a test filter and report only failures. |
 | **plan** | The user wants a plan or an architecture decision, not code yet. |
+| **frontier** | Rare. Work where originality is the deliverable (a product concept, naming, narrative or UX direction with no pattern to copy) or a problem at the edge of what models solve (novel algorithm, research-grade design, a deep concurrency or distributed-systems bug). Never routine, never a lookup, never "important" alone. |
 
 When two tiers fit, take the cheaper one and rely on the escalation ladder below.
 
@@ -136,6 +137,7 @@ bug that nobody has localised has no complete spec.
 | review / security | `reviewer` | `claude-sonnet-5-5` (override `model: claude-opus-5-5` for security-sensitive paths: auth, secrets, rate limiting) | high | 1 |
 | verify | `test-runner` | `claude-haiku-5-5` | low | 1 |
 | plan | built-in `Plan` | inherits | inherits | 1 |
+| frontier | `architect` with `model: fable` (code); `general-purpose` with `model: "fable"` (creative, no code) | `claude-fable-5-2` | xhigh (architect template) | 1, never fanned out |
 
 Why these defaults: keep focused lookups and verification on Haiku at `low`,
 routine implementation and review on Sonnet at `high`, and complex work on Opus at
@@ -154,15 +156,28 @@ level, so the fallback keeps the model choice and drops the effort.
 | lookup, verify | `subagent_type: "general-purpose"`, `model: "haiku"` |
 | routine change, review | `model: "sonnet"` |
 | complex change, security-sensitive review | `model: "opus"` |
-| frontier escalation | `model: "fable"`, only as the escalation rule below allows |
+| frontier, frontier escalation | `model: "fable"`, only as the frontier rule below allows |
 
 Never omit `model`: an omitted model inherits the coordinator's own, usually the most
 expensive one. Skills that fall back to a general-purpose agent refer to this table
 instead of choosing a model themselves.
 
-Use `claude-fable-5-2` only when the user asks for it by name or an `architect` run
-at `xhigh` failed on a frontier problem (novel algorithm, deep concurrency bug).
-It costs 2x Opus 5.5 at base input and output rates.
+### Frontier: Fable 5.2, used sparingly
+
+`claude-fable-5-2` costs 2x Opus 5.5 at base input and output rates, so it is a
+deliberate exception, not a quality upgrade. Route to it in exactly three cases:
+
+1. the user asks for Fable by name;
+2. the task classifies as **frontier** in Step 1 (highly creative or very hard); state
+   the reason in the router line (`tier=frontier reason=<why Opus is not enough>`);
+3. an `architect` run at `xhigh` failed on a frontier problem (the Step 5 ladder).
+
+When unsure between complex and frontier, route complex: Opus at `xhigh` first, and
+climb only on evidence. One Fable agent per task, never in a fan-out and never for the
+sub-tasks it plans: hand those back to `builder` or `architect`. The launcher takes
+`--task frontier`; under economy or extreme quota it lowers Fable's effort to `high`
+rather than dropping the tier, and exit 4 means the host does not offer Fable: route
+complex and say so.
 
 ### Lookups: query the code graph first when one exists
 

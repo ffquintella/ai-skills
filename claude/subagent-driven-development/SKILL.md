@@ -72,7 +72,8 @@ on every call from the fallback table in `agent-router`: an omitted model inheri
 usually the most expensive.
 
 **Escalation ladder** (from the router): `builder` -> `architect` -> `architect` with
-`model: fable` only when the user asks for it or a frontier-hard problem defeated `architect`.
+`model: fable` only when the user asks for it, the router classified the task as frontier
+(highly creative or very hard), or a frontier-hard problem defeated `architect`.
 Climb one rung when a fix round fails; attach the failure to the next brief. Do not retry at
 the same level after a failed round.
 

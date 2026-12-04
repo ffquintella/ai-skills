@@ -95,6 +95,7 @@ installer preparation; it does not disable a later explicit launcher invocation.
 | **review / security** | Judge an existing diff or design against the project rules (AGENTS.md). No edits. |
 | **verify** | Run the build or a test filter and report only failures. |
 | **plan** | The user wants a plan or an architecture decision, not code yet. |
+| **frontier** | Rare. Work where originality is the deliverable (a product concept, naming, narrative or UX direction with no pattern to copy) or a problem at the edge of what models solve (novel algorithm, research-grade design, a deep concurrency or distributed-systems bug). Never routine, never a lookup, never "important" alone. |
 
 When two tiers fit, take the cheaper one and rely on the escalation ladder below.
 
@@ -140,6 +141,7 @@ bug that nobody has localised has no complete spec.
 | review / security | `reviewer` | `gpt-6.1-sol` | high (xhigh for security-sensitive paths: auth, secrets, rate limiting) | read-only | 1 |
 | verify | `test-runner` | `gpt-6-luna` | low | workspace-write (needs to run the build) | 1 |
 | plan | coordinator in plan mode, or `architect` with the instruction "plan only, no edits" | inherits | inherits | read-only | 1 |
+| frontier | `architect` with `model = "gpt-6-astra"` | `gpt-6-astra` | xhigh | workspace-write | 1, never fanned out |
 
 Why these defaults: keep focused lookups and verification on Luna at `low`, and
 use Sol 6.1 for implementation and review. Routine and complex work now share a
@@ -147,9 +149,12 @@ model but differ in effort. Try `medium` on mechanical builder work only after
 measuring that it preserves quality; these routing defaults are project policy,
 not a benchmark result for the new models.
 
-Use `gpt-6-astra` only when the user asks for it by name or an `architect` run at
-`xhigh` failed on a frontier problem (novel algorithm, deep concurrency bug).
-It costs 5x Sol 6.1 at base input and output rates and does not accept `none`.
+Use `gpt-6-astra` only in three cases: the user asks for it by name; the task
+classifies as **frontier** in Step 1, with the reason stated in the router line
+(`tier=frontier reason=<why Sol is not enough>`); or an `architect` run at `xhigh`
+failed on a frontier problem. It costs 5x Sol 6.1 at base input and output rates
+and does not accept `none`. When unsure between complex and frontier, route complex.
+One Astra agent per task, never in a fan-out. The launcher takes `--task frontier`.
 
 For security review, set `model_reasoning_effort = "xhigh"` in the reviewer
 agent definition before dispatch when the host gives pinned values precedence.

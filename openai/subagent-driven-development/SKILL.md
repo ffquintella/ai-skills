@@ -77,7 +77,8 @@ explicit `model` and `reasoning_effort`. As a backstop the user can set
 `config.toml`, so a spawn that slips through does not inherit your own model.
 
 **Escalation ladder** (from the router): `builder` -> `architect` -> `architect` on
-`gpt-6-astra` only when the user asks for it or a frontier-hard problem defeated `architect`.
+`gpt-6-astra` only when the user asks for it, the router classified the task as frontier
+(highly creative or very hard), or a frontier-hard problem defeated `architect`.
 Climb one rung when a fix round fails; attach the failure to the next brief. Do not retry at
 the same level after a failed round.
 

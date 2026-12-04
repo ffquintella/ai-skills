@@ -249,3 +249,25 @@ fn spec_policy_cannot_raise_task_minimums() {
         assert!(Config::parse(&bad).is_err());
     }
 }
+
+#[test]
+fn frontier_task_reaches_the_top_tier_only() {
+    let pair = |m: &str, e: &str| (m.to_string(), e.to_string());
+    assert_eq!(
+        routed("anthropic", "frontier", false, false),
+        pair("claude-fable-5-2", "xhigh")
+    );
+    assert_eq!(
+        routed("openai", "frontier", false, false),
+        pair("gpt-6-astra", "xhigh")
+    );
+    // A spec does not make frontier work cheaper, and security keeps it at the top.
+    assert_eq!(
+        routed("anthropic", "frontier", true, false),
+        routed("anthropic", "frontier", false, false)
+    );
+    assert_eq!(
+        routed("anthropic", "frontier", false, true),
+        pair("claude-fable-5-2", "xhigh")
+    );
+}

@@ -110,7 +110,7 @@ The skill loads automatically when you ask to implement, fix, refactor, test, re
 
 The coordinator then:
 
-1. Classifies the task into a tier (inline, lookup, routine change, complex change, review, verify, plan).
+1. Classifies the task into a tier (inline, lookup, routine change, complex change, review, verify, plan, and rarely frontier: highly creative work or a very hard problem).
 2. Picks the agent, model and effort from the routing table and prints one line so the decision is visible:
 
    ```
@@ -130,7 +130,7 @@ If the router answers `inline`, the coordinator just does the work without spawn
 | lookup / verify | `scout`, `test-runner` on Haiku 5.5, low | `scout`, `test-runner` on `gpt-6-luna`, low |
 | routine change / review | `builder`, `reviewer` on Sonnet 5.5, high | `builder`, `reviewer` on `gpt-6.1-sol`, high |
 | complex change | `architect` on Opus 5.5, xhigh | `architect` on `gpt-6.1-sol`, xhigh |
-| frontier escalation | `architect` with `model: fable` (Fable 5.2) | `architect` with `model = "gpt-6-astra"` |
+| frontier (rare: highly creative or very hard work) and frontier escalation | `architect` with `model: fable` (Fable 5.2), or `general-purpose` with `model: "fable"` for creative work without code | `architect` with `model = "gpt-6-astra"` |
 
 ### Tuning cost
 
