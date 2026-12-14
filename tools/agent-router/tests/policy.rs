@@ -66,7 +66,7 @@ fn stable_model_id_breaks_equal_cost_ties() {
 #[test]
 fn duplicate_models_bad_prices_unknown_fields_and_inverted_thresholds_are_rejected() {
     for bad in [
-        YAML.replace("gpt-6.1-sol", "gpt-6-luna"),
+        YAML.replace("gpt-6.2-sol", "gpt-6-luna"),
         YAML.replace("input: 0.10", "input: -1"),
         YAML.replace("enabled: true", "enabeld: true"),
         YAML.replace(
@@ -96,7 +96,7 @@ fn buckets_are_evaluated_per_model_and_exhausted_model_is_not_selected() {
     )
     .unwrap();
     let d = choose(&config, &request("lookup"), &q).unwrap();
-    assert_eq!(d.model.as_deref(), Some("gpt-6.1-sol"));
+    assert_eq!(d.model.as_deref(), Some("gpt-6.2-sol"));
     assert_eq!(d.mode, "normal");
 }
 
@@ -130,7 +130,7 @@ fn security_floor_survives_all_modes_and_disabled_models_are_ignored() {
         let mut r = request("routine");
         r.security_sensitive = true;
         let d = choose(&config, &r, &q).unwrap();
-        assert_eq!(d.model.as_deref(), Some("gpt-6.1-sol"));
+        assert_eq!(d.model.as_deref(), Some("gpt-6.2-sol"));
         assert_eq!(d.effort.as_deref(), Some("xhigh"));
     }
     let yaml = YAML.replacen("enabled: true", "enabled: false", 1);
@@ -140,7 +140,7 @@ fn security_floor_survives_all_modes_and_disabled_models_are_ignored() {
             .unwrap()
             .model
             .as_deref(),
-        Some("gpt-6.1-sol")
+        Some("gpt-6.2-sol")
     );
 }
 
@@ -203,7 +203,7 @@ fn complete_spec_lowers_change_tasks_one_rung() {
     );
     assert_eq!(
         routed("openai", "complex", true, false),
-        pair("gpt-6.1-sol", "high")
+        pair("gpt-6.2-sol", "high")
     );
     assert_eq!(
         routed("openai", "routine", true, false),
@@ -259,7 +259,7 @@ fn frontier_task_reaches_the_top_tier_only() {
     );
     assert_eq!(
         routed("openai", "frontier", false, false),
-        pair("gpt-6-astra", "xhigh")
+        pair("gpt-6.3-astra", "xhigh")
     );
     // A spec does not make frontier work cheaper, and security keeps it at the top.
     assert_eq!(

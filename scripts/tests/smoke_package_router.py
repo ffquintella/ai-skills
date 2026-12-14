@@ -38,7 +38,7 @@ def smoke(archive: Path, windows: bool) -> None:
             assert decision["model"] == "gpt-6-luna"
             assert decision["mode"] == mode
         security = run("--security-sensitive", "--weekly-remaining", "5")
-        assert security["model"] == "gpt-6.1-sol" and security["effort"] == "xhigh"
+        assert security["model"] == "gpt-6.2-sol" and security["effort"] == "xhigh"
         blocked = run("--weekly-remaining", "0", code=3)
         assert blocked["model"] is None and blocked["mode"] == "blocked"
         policy = binary.parent / "models.yaml"

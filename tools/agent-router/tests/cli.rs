@@ -80,7 +80,7 @@ fn cheapest_capable_and_security_floor() {
         "gpt-6-luna"
     );
     let d = decision(&["--security-sensitive", "--daily-remaining", "5"]);
-    assert_eq!(d["model"], "gpt-6.1-sol");
+    assert_eq!(d["model"], "gpt-6.2-sol");
     assert_eq!(d["effort"], "xhigh");
     assert_eq!(d["concurrency"], 1);
     assert_eq!(d["optional_delegation"], false);
@@ -148,8 +148,8 @@ fn estimates_and_mode_workload_conflicts() {
 #[test]
 fn availability_and_provider_do_not_fallback() {
     assert_eq!(
-        decision(&["--available-models", "gpt-6-astra,gpt-6.1-sol"])["model"],
-        "gpt-6.1-sol"
+        decision(&["--available-models", "gpt-6.3-astra,gpt-6.2-sol"])["model"],
+        "gpt-6.2-sol"
     );
     let d = value(
         &run(&[

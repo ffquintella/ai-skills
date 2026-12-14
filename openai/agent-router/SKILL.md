@@ -11,24 +11,26 @@ turn, and quality drops as it fills. Delegating to a subagent moves the verbose 
 summary. The two cost levers are the **model tier** and the **reasoning effort**
 (`low` < `medium` < `high` < `xhigh` < `max` for the recommended defaults).
 
-Verified 2026-11-16. Standard API text prices in USD per 1M tokens; subscription
+Verified 2026-12-14. Standard API text prices in USD per 1M tokens; subscription
 usage, long prompts and service tiers can differ.
 
 | Tier | Model id | Input $/1M | Output $/1M | Relative input cost |
 | --- | --- | --- | --- | --- |
 | GPT-6 Luna | `gpt-6-luna` | 0.10 | 0.50 | 1x |
 | GPT-6.1 Terra | `gpt-6.1-terra` | 1.00 | 5.00 | 10x |
-| GPT-6.1 Sol | `gpt-6.1-sol` | 2.00 | 10.00 | 20x |
-| GPT-6 Astra | `gpt-6-astra` | 10.00 | 50.00 | 100x |
+| GPT-6.2 Sol | `gpt-6.2-sol` | 2.00 | 10.00 | 20x |
+| GPT-6.3 Astra | `gpt-6.3-astra` | 8.00 | 40.00 | 80x |
 
-GPT-6.1 Sol replaces the older Terra/Sol routing defaults: use `high` for routine
-changes and `xhigh` for complex changes. GPT-6 Sol remains available at $2/$10,
-but GPT-6.1 Sol is the newer choice at the same base price. GPT-6.1 Terra is not a
+GPT-6.2 Sol replaces the older Terra/Sol routing defaults: use `high` for routine
+changes and `xhigh` for complex changes. GPT-6 and 6.1 Sol remain available at
+$2/$10, but GPT-6.2 Sol is the newer choice at the same base price. GPT-6.3 Astra
+is the current flagship and costs less than GPT-6 Astra ($10/$50), so the frontier
+route moves to it; OpenAI lists GPT-6.2 Astra at the same price, 6.3 is newer. GPT-6.1 Terra is not a
 routing default: OpenAI positions it for visual reasoning, computer use and writing
 and publishes no coding comparison, so do not put it on `builder` without a measured
-reason. Cached input is 5% for GPT-6.1 Sol and Terra, 10% for Luna/Astra. Luna,
-Sol 6.1 and Astra support `low` through `max`; only Luna and Terra also support
-`none`. Sol 6.1 rejects `none` and `minimal`.
+reason. Cached input is 5% for GPT-6.2 Sol, GPT-6.3 Astra and Terra, 10% for Luna. Luna,
+Sol 6.2 and Astra support `low` through `max`; only Luna and Terra also support
+`none`. Sol 6.2 rejects `none` and `minimal`.
 Use the Responses API for tools. Details and URLs in
 [references/sources.md](references/sources.md).
 
@@ -120,8 +122,8 @@ the change tiers one rung in Step 2, and pass `--spec-complete` to the launcher:
 
 | Tier | No complete spec | Complete spec |
 | --- | --- | --- |
-| complex change | `architect`, `gpt-6.1-sol`, xhigh | `builder`, `gpt-6.1-sol`, high |
-| routine change | `builder`, `gpt-6.1-sol`, high | `builder` with `model = "gpt-6-luna"`, high, set in the spawn request only when the host lets it override the pinned model; otherwise `builder` on Sol 6.1 at `medium` |
+| complex change | `architect`, `gpt-6.2-sol`, xhigh | `builder`, `gpt-6.2-sol`, high |
+| routine change | `builder`, `gpt-6.2-sol`, high | `builder` with `model = "gpt-6-luna"`, high, set in the spawn request only when the host lets it override the pinned model; otherwise `builder` on Sol 6.2 at `medium` |
 
 The lower rung covers the complex signals that are design judgment (multi-file, new
 abstraction, the composition root, configuration schema, connection pooling), because the
@@ -136,23 +138,23 @@ bug that nobody has localised has no complete spec.
 | --- | --- | --- | --- | --- | --- |
 | inline | none (coordinator does it) | current | current | current | 1 |
 | lookup | `scout` | `gpt-6-luna` | low | read-only | 1, or 2 to 3 only for independent questions |
-| routine change | `builder` | `gpt-6.1-sol` | high | workspace-write | 1 |
-| complex change | `architect` | `gpt-6.1-sol` | xhigh | workspace-write | 1 (split into independent `builder` sub-tasks only if the architect's plan says so) |
-| review / security | `reviewer` | `gpt-6.1-sol` | high (xhigh for security-sensitive paths: auth, secrets, rate limiting) | read-only | 1 |
+| routine change | `builder` | `gpt-6.2-sol` | high | workspace-write | 1 |
+| complex change | `architect` | `gpt-6.2-sol` | xhigh | workspace-write | 1 (split into independent `builder` sub-tasks only if the architect's plan says so) |
+| review / security | `reviewer` | `gpt-6.2-sol` | high (xhigh for security-sensitive paths: auth, secrets, rate limiting) | read-only | 1 |
 | verify | `test-runner` | `gpt-6-luna` | low | workspace-write (needs to run the build) | 1 |
 | plan | coordinator in plan mode, or `architect` with the instruction "plan only, no edits" | inherits | inherits | read-only | 1 |
-| frontier | `architect` with `model = "gpt-6-astra"` | `gpt-6-astra` | xhigh | workspace-write | 1, never fanned out |
+| frontier | `architect` with `model = "gpt-6.3-astra"` | `gpt-6.3-astra` | xhigh | workspace-write | 1, never fanned out |
 
 Why these defaults: keep focused lookups and verification on Luna at `low`, and
-use Sol 6.1 for implementation and review. Routine and complex work now share a
+use Sol 6.2 for implementation and review. Routine and complex work now share a
 model but differ in effort. Try `medium` on mechanical builder work only after
 measuring that it preserves quality; these routing defaults are project policy,
 not a benchmark result for the new models.
 
-Use `gpt-6-astra` only in three cases: the user asks for it by name; the task
+Use `gpt-6.3-astra` only in three cases: the user asks for it by name; the task
 classifies as **frontier** in Step 1, with the reason stated in the router line
 (`tier=frontier reason=<why Sol is not enough>`); or an `architect` run at `xhigh`
-failed on a frontier problem. It costs 5x Sol 6.1 at base input and output rates
+failed on a frontier problem. It costs 4x Sol 6.2 at base input and output rates
 and does not accept `none`. When unsure between complex and frontier, route complex.
 One Astra agent per task, never in a fan-out. The launcher takes `--task frontier`.
 
@@ -246,7 +248,7 @@ Read the agent's evidence (test output, build exit code). If it fails or the ans
 shallow, do not retry at the same level: climb one rung.
 
 ```
-scout (luna low) -> builder (sol 6.1 high) -> architect (sol 6.1 xhigh) -> architect with model = "gpt-6-astra"
+scout (luna low) -> builder (sol 6.2 high) -> architect (sol 6.2 xhigh) -> architect with model = "gpt-6.3-astra"
 ```
 
 Escalate with the failure attached to the brief, so the next agent does not rediscover

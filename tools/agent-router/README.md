@@ -68,14 +68,14 @@ the executable permission. macOS binaries are unsigned and not notarized.
 ```sh
 agent-router --provider openai --task routine --daily-remaining 70 --weekly-remaining 8
 agent-router --provider anthropic --task review --security-sensitive --weekly-remaining 5
-agent-router --provider openai --task complex --available-models gpt-6.1-sol,gpt-6-astra
+agent-router --provider openai --task complex --available-models gpt-6.2-sol,gpt-6.3-astra
 agent-router --provider anthropic --task complex --spec-complete --daily-remaining 70
 agent-router --provider openai --task lookup --matrix /path/to/models.yaml --format text
 ```
 
 In PowerShell, use `./agent-router.exe` when the executable is in the current
 directory. Tasks are explicit `lookup`, `routine`, `complex`, `review`, `verify` and
-`frontier` (top tier only: Fable 5.2 or GPT-6 Astra, for sparing use);
+`frontier` (top tier only: Fable 5.2 or GPT-6.3 Astra, for sparing use);
 the YAML can add tasks and providers. The tool does not guess task complexity from
 natural language. Pass `--spec-complete` when an approved spec or plan already
 fixes the files, interfaces, behavior and verification command for the task: the

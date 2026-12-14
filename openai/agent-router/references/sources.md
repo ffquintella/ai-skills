@@ -1,32 +1,34 @@
 # Sources behind the routing matrix (OpenAI / Codex)
 
-Model catalog, prices and effort verified 2026-11-16. Other background collected
+Model catalog, prices and effort verified 2026-12-14. Other background collected
 2026-09-14; historical benchmarks below are not evaluations of the new defaults. Official OpenAI material first, independent articles after.
 
 ## Official OpenAI documentation
 
-- **Current model pages** (standard API text rates, USD per 1M tokens):
-  https://developers.openai.com/api/docs/models/gpt-6-luna ($0.10 input,
-  $0.01 cached input, $0.50 output),
-  https://developers.openai.com/api/docs/models/gpt-6.1-sol ($2 input,
-  $0.10 cached input, $10 output), and
-  https://developers.openai.com/api/docs/models/gpt-6-astra ($10 input,
-  $1 cached input, $50 output).
-  All three list 1,050,000 context and 128,000 maximum output tokens. Sol 6.1 and
-  Astra support low/medium/high/xhigh/max; Sol 6.1 explicitly rejects none/minimal.
-  Luna also supports none. Use Responses for tools; Sol 6.1 Chat Completions has
-  no tool calling, and Luna Chat Completions function calling requires none.
+- **Current model pages** (standard API text rates, USD per 1M tokens), from
+  https://developers.openai.com/api/docs/models and
+  https://developers.openai.com/api/docs/pricing on 2026-12-14:
+  GPT-6 Luna `gpt-6-luna` ($0.10 input, $0.01 cached, $0.50 output; "most efficient
+  model for focused, high-volume tasks"), GPT-6.2 Sol `gpt-6.2-sol` ($2 / $0.10 / $10;
+  "go-to model for everyday work, from coding to powering agents at scale"), and
+  GPT-6.3 Astra `gpt-6.3-astra` ($8 / $0.40 / $40; "flagship model for your hardest
+  projects", "complex reasoning and coding"). The models page tells readers to
+  choose Sol to balance intelligence and cost, Luna for cost-sensitive volume.
+  All list 1,050,000 context and 128,000 maximum output tokens. Sol and Astra
+  support low/medium/high/xhigh/max (no none); Luna also supports none. Use
+  Responses for tools. Above 272K input: Luna $0.20/$0.02/$0.75, Sol
+  $4/$0.20/$15, Astra $16/$0.80/$60. The pricing page also lists gpt-6.2-astra
+  at the same rates as 6.3; 6.3 is the newer id. No coding benchmark is published.
 - **GPT-6.1 Terra** - https://developers.openai.com/api/docs/models/gpt-6.1-terra
   ($1 input, $0.05 cached input, $5 output; none through max effort; same context
-  and output limits). Listed on the models page as of 2026-11-16 and described as "a
+  and output limits). Listed on the models page as of 2026-12-14 and described as "a
   fast, efficient model for visual reasoning, precise computer use, and clear, natural
   writing"; no coding benchmark or comparison with Sol 6.1, so it is not a routing
-  default. The models page lists no newer Luna, Sol or Astra.
-- **Previous Sol** - https://developers.openai.com/api/docs/models/gpt-6-sol
-  Still available at $2 input/$0.20 cached/$10 output, but its model page points
-  to GPT-6.1 Sol as the newer choice. Replaced Terra and Sol 5.6 in our defaults
-  with Sol 6.1 at different effort levels; this is routing policy, not a measured
-  claim that one model wins every workload.
+  default. Its long-context rate is $2/$0.10/$7.50.
+- **Previous Sol and Astra** - `gpt-6-sol` and `gpt-6.1-sol` remain on the pricing
+  page at $2/$10 (cached $0.20 and $0.10); `gpt-6-astra` at $10/$50 ($1 cached).
+  GPT-6.2 Sol and GPT-6.3 Astra replace them in our defaults. Routing policy, not a
+  measured claim that one model wins every workload. Astra 6.3 is cheaper than 6 Astra.
 - **API pricing** - https://developers.openai.com/api/docs/pricing
   Base prices exclude tool charges and service-tier/regional premiums. Current
   model pages specify higher rates for prompts over 272K input tokens: 2x input

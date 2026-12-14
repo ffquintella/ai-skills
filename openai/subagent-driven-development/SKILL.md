@@ -60,9 +60,9 @@ skill only says which tier each role belongs to:
 
 | Role | Subagent role (router) | Notes |
 | --- | --- | --- |
-| Implementer, ordinary task | `builder` (`gpt-6.1-sol`, high) | The plan has the approach and the files. |
-| Implementer, complex task | `architect` (`gpt-6.1-sol`, xhigh) | Plan marks it complex, it needs design judgment, or touches auth, secrets, config schema or the composition root. |
-| Task review, re-review | `reviewer` (`gpt-6.1-sol`, high, read-only) | `xhigh` for security-sensitive code, per the router. |
+| Implementer, ordinary task | `builder` (`gpt-6.2-sol`, high) | The plan has the approach and the files. |
+| Implementer, complex task | `architect` (`gpt-6.2-sol`, xhigh) | Plan marks it complex, it needs design judgment, or touches auth, secrets, config schema or the composition root. |
+| Task review, re-review | `reviewer` (`gpt-6.2-sol`, high, read-only) | `xhigh` for security-sensitive code, per the router. |
 | Final whole-branch review | `reviewer` | `xhigh` for security-sensitive code; consider it for a branch spanning many tasks. |
 | Test or build runs for evidence | `test-runner` (`gpt-6-luna`, low) | Failures only. |
 
@@ -77,7 +77,7 @@ explicit `model` and `reasoning_effort`. As a backstop the user can set
 `config.toml`, so a spawn that slips through does not inherit your own model.
 
 **Escalation ladder** (from the router): `builder` -> `architect` -> `architect` on
-`gpt-6-astra` only when the user asks for it, the router classified the task as frontier
+`gpt-6.3-astra` only when the user asks for it, the router classified the task as frontier
 (highly creative or very hard), or a frontier-hard problem defeated `architect`.
 Climb one rung when a fix round fails; attach the failure to the next brief. Do not retry at
 the same level after a failed round.

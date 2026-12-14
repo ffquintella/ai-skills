@@ -117,7 +117,7 @@ installed).
 (MERGE_BASE is where the branch started, for example `git merge-base main HEAD`) writes
 the diff to a file. Route the review through `agent-router`: `spawn_agent` with
 `agent_type: "reviewer"` (read-only), `fork_turns: "none"` so it starts clean, and an explicit
-`model` and `reasoning_effort` (`gpt-6.1-sol` at `high` by default). The brief is the
+`model` and `reasoning_effort` (`gpt-6.2-sol` at `high` by default). The brief is the
 template in `requesting-code-review`. Hand it the package path, the plan and spec
 paths, the plan's review-focus notes verbatim if it has any, and a pointer to the ledger's
 `Ruling:` lines so it can weigh your calls. Use `xhigh` for security-sensitive code (the

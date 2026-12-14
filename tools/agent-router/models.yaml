@@ -1,4 +1,4 @@
-# Verified catalog: 2026-11-11. Frontier task added 2026-12-04. API USD / 1M text tokens, not subscription credits.
+# Verified catalog: 2026-12-14 (was 2026-11-11). Frontier task added 2026-12-04. API USD / 1M text tokens, not subscription credits.
 # IDs, costs, task requirements and budgets can change without recompilation.
 # `specified` lowers a task's floors under --spec-complete; security floors still win.
 schema_version: 1
@@ -70,7 +70,7 @@ providers:
         price_bands:
           - above_input_tokens: 272000
             prices: {input: 0.20, cached_input: 0.02, output: 0.75}
-      - id: gpt-6.1-sol
+      - id: gpt-6.2-sol
         enabled: true
         tier: 3
         capabilities: [tools, code]
@@ -82,7 +82,7 @@ providers:
         price_bands:
           - above_input_tokens: 272000
             prices: {input: 4.0, cached_input: 0.20, output: 15.0}
-      - id: gpt-6-astra
+      - id: gpt-6.3-astra
         enabled: true
         tier: 4
         capabilities: [tools, code]
@@ -90,10 +90,10 @@ providers:
         quota_buckets: [codex]
         context_tokens: 1050000
         max_output_tokens: 128000
-        prices: {input: 10.0, cached_input: 1.0, output: 50.0}
+        prices: {input: 8.0, cached_input: 0.40, output: 40.0}
         price_bands:
           - above_input_tokens: 272000
-            prices: {input: 20.0, cached_input: 2.0, output: 75.0}
+            prices: {input: 16.0, cached_input: 0.80, output: 60.0}
   anthropic:
     models:
       - id: claude-haiku-5-5
